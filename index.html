@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi tippet a tierra</title>
+<meta name="description" content="Diario de moscas atadas y truchas pescadas, de la Patagonia al mundo.">
+<link rel="preload" as="image" href="imagenes/portada.jpg">
+<style>
+@font-face{font-family:'Caveat';font-style:normal;font-weight:500;font-display:swap;src:url(lib/fuentes/caveat-latin-500-normal.woff2) format('woff2');}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:500;font-display:swap;src:url(lib/fuentes/caveat-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url(lib/fuentes/caveat-latin-700-normal.woff2) format('woff2');}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url(lib/fuentes/caveat-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Lora';font-style:normal;font-weight:400;font-display:swap;src:url(lib/fuentes/lora-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Lora';font-style:normal;font-weight:400;font-display:swap;src:url(lib/fuentes/lora-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Lora';font-style:normal;font-weight:500;font-display:swap;src:url(lib/fuentes/lora-latin-500-normal.woff2) format('woff2');}
+@font-face{font-family:'Lora';font-style:normal;font-weight:500;font-display:swap;src:url(lib/fuentes/lora-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400;font-display:swap;src:url(lib/fuentes/lora-latin-400-italic.woff2) format('woff2');}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400;font-display:swap;src:url(lib/fuentes/lora-latin-ext-400-italic.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+html,body{height:100%}
+#app{min-height:100%}
+body{margin:0;background:#2E2119}
+a{color:#E9C98B}a:hover{color:#F3E6CC}
+@keyframes wr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes cast{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.13)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes flow{to{transform:translateX(-1440px)}}
+@keyframes rip{0%{r:2;opacity:.9}100%{r:40;opacity:0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(233,201,139,.65)}100%{box-shadow:0 0 0 18px rgba(233,201,139,0)}}
+@keyframes jump{0%,60%{transform:translate(0,70px) rotate(-35deg);opacity:0}64%{opacity:1}77%{transform:translate(80px,-40px) rotate(0)}90%{transform:translate(160px,70px) rotate(38deg);opacity:1}93%,100%{transform:translate(160px,70px) rotate(38deg);opacity:0}}
+.hw{animation:wr 2.4s cubic-bezier(.6,.1,.3,1) .3s both}
+.fade{animation:up 1.2s ease-out 1.6s both}
+.rv{animation:up 1s ease-out both;animation-timeline:view();animation-range:entry 0% cover 25%}
+.dl{animation:wr linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+.btn{transition:transform .3s,background .3s}.btn:hover{transform:translateY(-2px);background:#F5DDA8!important}
+.fc{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.fc:hover{transform:rotate(0) translateY(-10px) scale(1.03)!important}
+.ph{transition:transform .5s}.ph:hover{transform:rotate(0) scale(1.04)!important}.ph .cap{opacity:0;transition:opacity .4s}.ph:hover .cap,.ph:focus-visible .cap{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="lib/preact.min.js"></script>
+<script src="lib/htm.js"></script>
+<script>
+const html = htm.bind(preact.h);
+class DCLogic extends preact.Component {
+  render() { const v = this.renderVals(); return html`<div style="width: 100%; min-height: 100%; background: #2E2119; color: #F3E6CC; font-family: 'Lora', Georgia, serif; overflow-x: hidden">
+
+<header style="position: sticky; top: 0; z-index: 30; background: ${v.hbg}; border-bottom: 1px dashed ${v.hline}; transition: all .5s ease">
+<div style="max-width: 1200px; margin: 0 auto; padding: ${v.hpad} 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; transition: padding .5s ease">
+<a href="#top" style="font-family: 'Caveat', cursive; font-weight: 700; font-size: ${v.logo}; color: #E9C98B; text-decoration: none; transition: font-size .5s ease; line-height: 1">Mi tippet a tierra</a>
+<div style="display: flex; gap: 4px; border: 1px solid #6B4C35; border-radius: 999px; padding: 3px">
+<button onClick="${v.setEs}" aria-pressed="${v.isEs}" style="font-family: 'Lora', serif; font-size: 14px; min-width: 44px; min-height: 36px; border: 0; border-radius: 999px; cursor: pointer; background: ${v.esBg}; color: ${v.esFg}">ES</button>
+<button onClick="${v.setEn}" aria-pressed="${v.isEn}" style="font-family: 'Lora', serif; font-size: 14px; min-width: 44px; min-height: 36px; border: 0; border-radius: 999px; cursor: pointer; background: ${v.enBg}; color: ${v.enFg}">EN</button>
+</div>
+</div>
+</header>
+
+<section id="top" onMouseMove="${v.onMove}" style="position: relative; height: 760px; overflow: hidden">
+<div style="position: absolute; inset: -28px; transform: translate(${v.p2}); transition: transform 1.2s ease-out">
+<img src="imagenes/portada.jpg" alt="Pescador lanzando con mosca en un lago de la Patagonia" style="width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; animation: kb 32s ease-in-out infinite alternate" />
+</div>
+<div style="position: absolute; inset: 0; background: linear-gradient(270deg, rgba(46,33,25,.92) 0%, rgba(46,33,25,.7) 34%, rgba(46,33,25,.12) 60%, rgba(46,33,25,.2) 100%)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(180deg, rgba(46,33,25,0), #2E2119)"></div>
+<svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<g style="animation: flow 14s linear infinite">
+<path d="M0 708 q40 -8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#C4A77A" stroke-opacity=".35" stroke-width="2"></path>
+<path d="M-40 732 q60 -7 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0" fill="none" stroke="#E9C98B" stroke-opacity=".22" stroke-width="2"></path>
+</g>
+</svg>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 170px 24px 0; display: flex; flex-direction: column; gap: 24px; align-items: flex-end; text-align: right">
+<h1 class="hw" style="margin: 0; font-family: 'Caveat', cursive; font-weight: 700; font-size: clamp(56px, 7vw, 96px); line-height: .95; color: #F3E6CC; max-width: 580px">${v.t.h1}</h1>
+<p class="fade" style="margin: 0; font-size: 20px; line-height: 1.6; color: #EADBC0; max-width: 480px">${v.t.sub}</p>
+<button class="btn fade" onClick="${v.openSoon}" style="font-family: 'Lora', serif; font-size: 17px; font-weight: 500; background: #E9C98B; color: #2E2119; border: 0; border-radius: 6px; padding: 16px 28px; cursor: pointer; min-height: 48px">${v.t.cta}</button>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 120px 24px 100px">
+<p class="rv" style="margin: 0 0 8px; font-family: 'Caveat', cursive; font-size: 28px; color: #E9C98B">${v.t.howK}</p>
+<div style="position: relative; margin-top: 40px">
+<div class="dl" style="position: absolute; left: 8%; right: 8%; top: 44px; border-top: 3px dashed #6B4C35"></div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px">
+${v.steps.map((s, $index) => html`
+<div class="rv" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
+<div style="width: 88px; height: 88px; border-radius: 50%; background: #3D2C21; border: 2px solid #E9C98B; display: flex; align-items: center; justify-content: center; font-family: 'Caveat', cursive; font-size: 40px; color: #E9C98B">${s.n}</div>
+<h3 style="margin: 0; font-family: 'Caveat', cursive; font-size: 44px; font-weight: 700; color: #F3E6CC">${s.a}</h3>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C4A77A; max-width: 300px">${s.b}</p>
+</div>
+`)}
+</div>
+</div>
+</section>
+
+<section style="background: #33251C; border-top: 1px dashed #6B4C35; border-bottom: 1px dashed #6B4C35">
+<div style="max-width: 1200px; margin: 0 auto; padding: 100px 24px; display: flex; flex-direction: column; gap: 12px">
+<p class="rv" style="margin: 0; font-family: 'Caveat', cursive; font-size: 28px; color: #E9C98B">${v.t.boxK}</p>
+<h2 class="rv" style="margin: 0; font-family: 'Caveat', cursive; font-size: 64px; line-height: 1; color: #F3E6CC">${v.t.boxT}</h2>
+<div class="rv" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<p style="margin: 0; font-size: 16px; color: #C4A77A">${v.t.boxH}</p>
+<div style="display: flex; gap: 10px">
+<button class="btn" onClick="${v.flyPrev}" aria-label="${v.t.prevL}" style="width: 48px; height: 48px; border-radius: 50%; background: #3D2C21; border: 1px solid #E9C98B; color: #E9C98B; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<button class="btn" onClick="${v.flyNext}" aria-label="${v.t.nextL}" style="width: 48px; height: 48px; border-radius: 50%; background: #3D2C21; border: 1px solid #E9C98B; color: #E9C98B; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+</div>
+</div>
+<div ref="${v.setFrow}" onMouseDown="${v.dDown}" onMouseMove="${v.dMove}" onMouseUp="${v.dUp}" onMouseLeave="${v.dUp}" style="display: flex; gap: 32px; overflow-x: auto; scroll-snap-type: x proximity; padding: 32px 8px 40px; margin: 0 -8px; cursor: grab; scrollbar-width: none; user-select: none; perspective: 1400px">
+${v.flies.map((f, $index) => html`
+<button class="fc" onClick="${f.flip}" aria-pressed="${f.on}" style="flex: 0 0 300px; scroll-snap-align: start; transform: rotate(${f.tilt}); background: none; border: 0; padding: 0; cursor: pointer; height: 370px; text-align: left; font: inherit; color: inherit">
+<div style="position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3,.7,.2,1); transform: ${f.rot}">
+<div style="position: absolute; inset: 0; backface-visibility: hidden; background: #F3E6CC; padding: 12px 12px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; border: 1px solid #C4A77A">
+<img src="${f.img}" alt="${f.name}" draggable=${false} style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; pointer-events: none" />
+<span style="font-family: 'Caveat', cursive; font-size: 32px; color: #2E2119; line-height: 1; margin-top: 4px">${f.name}</span>
+<span style="font-size: 14px; color: #5A4030">${f.hook}</span>
+</div>
+<div style="position: absolute; inset: 0; backface-visibility: hidden; transform: rotateY(180deg); background: #3D2C21; border: 1px solid #E9C98B; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Caveat', cursive; font-size: 34px; line-height: 1; color: #E9C98B">${f.name}</span>
+<span style="font-family: 'Caveat', cursive; font-size: 23px; line-height: 1.25; color: #F3E6CC">${v.t.hookL}: ${f.hook}</span>
+<span style="font-family: 'Caveat', cursive; font-size: 23px; line-height: 1.25; color: #F3E6CC">${v.t.thrL}: ${f.thr}</span>
+<span style="font-family: 'Caveat', cursive; font-size: 23px; line-height: 1.25; color: #F3E6CC">${v.t.matL}: ${f.mat}</span>
+</div>
+</div>
+</button>
+`)}
+</div>
+</div>
+</section>
+
+<section style="padding: 100px 0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 12px">
+<p class="rv" style="margin: 0; font-family: 'Caveat', cursive; font-size: 28px; color: #E9C98B">${v.t.galK}</p>
+<h2 class="rv" style="margin: 0; font-family: 'Caveat', cursive; font-size: 64px; line-height: 1; color: #F3E6CC">${v.t.galT}</h2>
+<div class="rv" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+<p style="margin: 0; font-size: 16px; color: #C4A77A">${v.t.galH}</p>
+<div style="display: flex; gap: 10px">
+<button class="btn" onClick="${v.galPrev}" aria-label="${v.t.prevL}" style="width: 48px; height: 48px; border-radius: 50%; background: #3D2C21; border: 1px solid #E9C98B; color: #E9C98B; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<button class="btn" onClick="${v.galNext}" aria-label="${v.t.nextL}" style="width: 48px; height: 48px; border-radius: 50%; background: #3D2C21; border: 1px solid #E9C98B; color: #E9C98B; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+</div>
+</div>
+</div>
+<div ref="${v.setRow}" onMouseDown="${v.dDown}" onMouseMove="${v.dMove}" onMouseUp="${v.dUp}" onMouseLeave="${v.dUp}" style="display: flex; gap: 36px; overflow-x: auto; scroll-snap-type: x proximity; padding: 48px max(24px, calc((100% - 1152px) / 2)) 40px; cursor: grab; scrollbar-width: none; user-select: none">
+${v.caps.map((c, $index) => html`
+<button class="ph" onClick="${c.pick}" aria-label="${c.sp}" style="flex: 0 0 300px; scroll-snap-align: start; transform: rotate(${c.tilt}); background: #F3E6CC; border: 0; padding: 12px 12px 48px; cursor: pointer; position: relative; font: inherit">
+<img src="${c.img}" alt="${c.sp}" draggable=${false} loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; pointer-events: none" />
+<span class="cap" style="position: absolute; left: 14px; right: 14px; bottom: 10px; font-family: 'Caveat', cursive; font-size: 22px; line-height: 1.2; color: #2E2119; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">${c.cap}</span>
+</button>
+`)}
+</div>
+${v.hasSel ? html`
+<div role="dialog" aria-modal="true" aria-label="${v.sel.sp}" onClick="${v.closeSel}" style="position: fixed; inset: 0; z-index: 50; background: rgba(20,14,10,.9); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; animation: up .4s ease-out both">
+<div onClick="${v.stop}" style="background: #F3E6CC; padding: 14px 14px 16px; max-width: min(900px, 100%); max-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; transform: rotate(-.6deg)">
+<img src="${v.sel.img}" alt="${v.sel.sp}" style="display: block; max-width: 100%; max-height: calc(100vh - 210px); object-fit: contain; margin: 0 auto" />
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'Caveat', cursive; font-size: 32px; line-height: 1.1; color: #2E2119">${v.sel.sp}</span>
+<span style="font-size: 15px; color: #5A4030">${v.sel.info}</span>
+</div>
+<div style="display: flex; gap: 8px">
+<button onClick="${v.prev}" aria-label="${v.t.prevL}" style="width: 44px; height: 44px; background: none; border: 1px solid #C4A77A; color: #5A4030; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<button onClick="${v.next}" aria-label="${v.t.nextL}" style="width: 44px; height: 44px; background: none; border: 1px solid #C4A77A; color: #5A4030; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+<button onClick="${v.closeSel}" style="min-height: 44px; padding: 0 16px; background: #2E2119; border: 0; color: #F3E6CC; cursor: pointer; font-family: 'Lora', serif; font-size: 14px">${v.t.close}</button>
+</div>
+</div>
+</div>
+</div>
+` : null}
+</section>
+
+<section style="background: #33251C; border-top: 1px dashed #6B4C35; border-bottom: 1px dashed #6B4C35">
+<div style="max-width: 1200px; margin: 0 auto; padding: 100px 24px; display: flex; flex-direction: column; gap: 12px">
+<p class="rv" style="margin: 0; font-family: 'Caveat', cursive; font-size: 28px; color: #E9C98B">${v.t.mapK}</p>
+<h2 class="rv" style="margin: 0; font-family: 'Caveat', cursive; font-size: 64px; line-height: 1; color: #F3E6CC">${v.t.mapT}</h2>
+<p class="rv" style="margin: 0; font-size: 16px; color: #C4A77A">${v.t.mapH}</p>
+<div class="rv" style="display: flex; gap: 10px; margin: 16px 0 28px">
+<button class="btn" onClick="${v.regP}" aria-pressed="${v.isP}" style="font-family: 'Caveat', cursive; font-size: 24px; min-height: 44px; padding: 0 22px; border: 1px solid #E9C98B; border-radius: 999px; cursor: pointer; background: ${v.pBg}; color: ${v.pFg}">${v.t.regP}</button>
+<button class="btn" onClick="${v.regC}" aria-pressed="${v.isC}" style="font-family: 'Caveat', cursive; font-size: 24px; min-height: 44px; padding: 0 22px; border: 1px solid #E9C98B; border-radius: 999px; cursor: pointer; background: ${v.cBg}; color: ${v.cFg}">${v.t.regC}</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 40px">
+<div ref="${v.setVp}" onPointerDown="${v.vpDown}" onPointerMove="${v.vpMove}" onPointerUp="${v.vpUp}" onPointerCancel="${v.vpUp}" style="position: relative; width: 100%; height: 620px; overflow: hidden; background: #2E2119; border: 1px solid #6B4C35; cursor: ${v.vpCur}; touch-action: none; user-select: none">
+<div ref="${v.setWorld}" style="position: absolute; left: 0; top: 0; width: ${v.wW}; height: ${v.wH}; transform: ${v.wTf}; transition: ${v.wTr}">
+${v.isP ? html`
+<svg viewBox="0 0 1000 1210" aria-hidden="true" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+<g stroke="#6B4C35" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 6" fill="none"><path vector-effect="non-scaling-stroke" d="M0 121 H1000"></path><path vector-effect="non-scaling-stroke" d="M0 242 H1000"></path><path vector-effect="non-scaling-stroke" d="M0 363 H1000"></path><path vector-effect="non-scaling-stroke" d="M0 484 H1000"></path><path vector-effect="non-scaling-stroke" d="M0 605 H1000"></path><path vector-effect="non-scaling-stroke" d="M0 726 H1000"></path><path vector-effect="non-scaling-stroke" d="M0 847 H1000"></path><path vector-effect="non-scaling-stroke" d="M0 968 H1000"></path><path vector-effect="non-scaling-stroke" d="M0 1089 H1000"></path><path vector-effect="non-scaling-stroke" d="M125 0 V1210"></path><path vector-effect="non-scaling-stroke" d="M250 0 V1210"></path><path vector-effect="non-scaling-stroke" d="M375 0 V1210"></path><path vector-effect="non-scaling-stroke" d="M500 0 V1210"></path><path vector-effect="non-scaling-stroke" d="M625 0 V1210"></path><path vector-effect="non-scaling-stroke" d="M750 0 V1210"></path><path vector-effect="non-scaling-stroke" d="M875 0 V1210"></path></g>
+<path d="M936.4 0.0 L959.1 37.0 L959.1 98.8 L954.5 160.5 L940.9 209.9 L941.8 242.0 L931.8 271.6 L895.5 298.8 L868.2 308.7 L836.4 317.3 L800.0 311.1 L772.7 302.5 L736.4 284.0 L695.5 265.5 L681.8 277.8 L677.3 321.0 L690.9 370.4 L686.4 419.8 L740.9 450.7 L804.5 429.7 L818.2 487.7 L754.5 537.1 L695.5 516.1 L686.4 580.3 L663.6 654.4 L627.3 765.5 L545.5 796.4 L490.9 839.6 L463.6 895.2 L463.6 969.2 L527.3 1037.1 L609.1 1129.7 L563.6 1210.0 L1000.0 1210.0 L1000.0 0.0 Z" fill="#2B1F17" stroke="#8A6A4C" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+<path d="M145.5 0.0 L127.3 43.2 L104.5 86.4 L100.0 129.6 L65.5 185.2 L57.3 259.3 L65.5 314.8 L70.9 358.1 L76.4 419.8 L65.5 481.5 L74.5 524.7 L80.0 580.3 L86.4 642.0 L68.2 691.4 L100.0 740.8 L90.9 790.2 L81.8 851.9 L63.6 913.7 L81.8 975.4 L45.5 1037.1 L22.7 1098.9 L13.6 1160.6 L9.1 1210.0" fill="none" stroke="#8A6A4C" stroke-width="2" stroke-dasharray="10 5 2 5" vector-effect="non-scaling-stroke"></path>
+<path d="M509.1 61.7 L600.0 98.8 L672.7 160.5 L763.6 209.9 L818.2 246.9 L849.1 264.2 L872.7 274.1 L892.7 298.8" fill="none" stroke="#5E7C86" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+
+
+
+
+
+</svg>
+` : null}
+${v.isC ? html`
+<svg viewBox="0 0 1000 770" aria-hidden="true" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+<g stroke="#6B4C35" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 6" fill="none"><path vector-effect="non-scaling-stroke" d="M0 96 H1000"></path><path vector-effect="non-scaling-stroke" d="M0 192 H1000"></path><path vector-effect="non-scaling-stroke" d="M0 289 H1000"></path><path vector-effect="non-scaling-stroke" d="M0 385 H1000"></path><path vector-effect="non-scaling-stroke" d="M0 481 H1000"></path><path vector-effect="non-scaling-stroke" d="M0 578 H1000"></path><path vector-effect="non-scaling-stroke" d="M0 674 H1000"></path><path vector-effect="non-scaling-stroke" d="M200 0 V770"></path><path vector-effect="non-scaling-stroke" d="M400 0 V770"></path><path vector-effect="non-scaling-stroke" d="M600 0 V770"></path><path vector-effect="non-scaling-stroke" d="M800 0 V770"></path></g>
+<path d="M190.5 770.0 L301.6 707.6 L428.6 686.8 L539.7 645.1 L619.0 582.7 L714.3 520.3 L825.4 457.8 L936.5 353.8 L920.6 291.4 L968.3 208.1 L927.0 145.7 L1000.0 145.7 L1000.0 770.0 Z" fill="#2B1F17" stroke="#8A6A4C" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+<path d="M0.0 0.0 L142.9 0.0 L371.4 41.6 L476.2 124.9 L587.3 145.7 L777.8 166.5 L927.0 145.7" fill="none" stroke="#8A6A4C" stroke-width="2" stroke-dasharray="10 5 2 5" vector-effect="non-scaling-stroke"></path>
+
+
+
+</svg>
+` : null}
+${v.labels.map((l, $index) => html`
+<span style="position: absolute; left: ${l.x}; top: ${l.y}; transform: ${l.tf}; white-space: nowrap; pointer-events: none; font-family: ${l.ff}; font-size: ${l.fs}; color: ${l.col}; letter-spacing: ${l.ls}">${l.mk}${l.text}</span>
+`)}
+${v.places.map((p, $index) => html`
+<button onMouseEnter="${p.on}" onFocus="${p.on}" onClick="${p.click}" aria-label="${p.name}" style="position: absolute; left: ${p.x}; top: ${p.y}; width: 26px; height: 26px; margin: -13px 0 0 -13px; background: none; border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: ${p.z}">
+<span style="display: block; box-sizing: border-box; width: ${p.sz}; height: ${p.sz}; border-radius: 50%; background: ${p.bg}; border: 2px solid ${p.bd}; animation: ${p.anim}; transform: scale(${p.sc}); transition: transform .3s ease"></span>
+</button>
+`)}
+${v.hasTag ? html`
+<div style="position: absolute; left: ${v.tag.x}; top: ${v.tag.y}; z-index: 5">
+<div onPointerDown="${v.stop}" style="transform: ${v.tag.tf}; background: #F3E6CC; border: 1px solid #C4A77A; padding: 10px 12px; display: flex; gap: 10px; align-items: center; width: max-content; max-width: 280px; animation: fi .35s ease-out both">
+${v.tag.has ? html`
+<button onClick="${v.tag.open}" aria-label="${v.t.seeL}" style="flex: 0 0 auto; padding: 0; border: 0; background: none; cursor: pointer"><img src="${v.tag.img}" alt="" draggable=${false} style="display: block; width: 56px; height: 56px; object-fit: cover" /></button>
+` : null}
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'Caveat', cursive; font-size: 23px; line-height: 1.1; color: #2E2119">${v.tag.name}</span>
+<span style="font-size: 13px; line-height: 1.4; color: #5A4030">${v.tag.sub}</span>
+</div>
+</div>
+</div>
+` : null}
+</div>
+<div style="position: absolute; right: 14px; top: 14px; display: flex; flex-direction: column; gap: 6px">
+<button onClick="${v.zIn}" aria-label="${v.t.zinL}" style="width: 44px; height: 44px; border: 1px solid #6B4C35; background: #3D2C21; color: #E9C98B; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<button onClick="${v.zOut}" aria-label="${v.t.zoutL}" style="width: 44px; height: 44px; border: 1px solid #6B4C35; background: #3D2C21; color: #E9C98B; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<button onClick="${v.zFit}" aria-label="${v.t.zfitL}" style="width: 44px; height: 44px; border: 1px solid #6B4C35; background: #3D2C21; color: #E9C98B; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg></button>
+</div>
+<span style="position: absolute; left: 14px; bottom: 12px; font-family: 'Caveat', cursive; font-size: 20px; color: #A88B62; pointer-events: none">${v.t.dragL}</span>
+</div>
+<div style="columns: 3 240px; column-gap: 40px">
+${v.zones.map((z, $index) => html`
+<div style="break-inside: avoid; margin-bottom: 28px">
+<h3 style="margin: 0 0 6px; font-family: 'Caveat', cursive; font-size: 30px; font-weight: 700; color: #E9C98B">${z.name}</h3>
+${z.items.map((it, $index) => html`
+<button onMouseEnter="${it.on}" onFocus="${it.on}" onClick="${it.click}" style="display: block; width: 100%; text-align: left; background: none; border: 0; padding: 6px 0; min-height: 32px; cursor: pointer; font-family: 'Lora', serif; font-size: 16px; color: ${it.col}; transition: color .3s">${it.name}${it.has ? html`<span style="font-family: 'Caveat', cursive; font-size: 19px; color: #E9C98B"> · ${it.n}</span>` : null}</button>
+`)}
+</div>
+`)}
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 100px 0 40px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 12px">
+<p class="rv" style="margin: 0; font-family: 'Caveat', cursive; font-size: 28px; color: #E9C98B">${v.t.momK}</p>
+<h2 class="rv" style="margin: 0; font-family: 'Caveat', cursive; font-size: 64px; line-height: 1; color: #F3E6CC">${v.t.momT}</h2>
+<p class="rv" style="margin: 0; font-size: 16px; color: #C4A77A">${v.t.momH}</p>
+<div style="columns: 4 240px; column-gap: 32px; margin-top: 40px">
+${v.moms.map((m, $index) => html`
+<button class="ph rv" onClick="${m.pick}" aria-label="${m.alt}" style="display: block; width: 100%; break-inside: avoid; margin: 0 0 36px; transform: rotate(${m.tilt}); background: #F3E6CC; border: 0; padding: 10px 10px 12px; cursor: pointer; font: inherit; text-align: left">
+<img src="${m.img}" alt="${m.alt}" loading="lazy" style="display: block; width: 100%; height: auto" />
+<span style="display: block; min-height: 8px; margin-top: 8px; font-family: 'Caveat', cursive; font-size: 21px; line-height: 1.2; color: #2E2119">${m.cap}</span>
+</button>
+`)}
+</div>
+</div>
+</section>
+
+<section style="position: relative; overflow: hidden; padding: 140px 24px 160px; text-align: center">
+<svg viewBox="0 0 400 200" aria-hidden="true" style="position: absolute; left: 50%; bottom: 0; width: 520px; max-width: 100%; transform: translateX(-50%)">
+<g style="animation: jump 7s ease-in-out infinite; transform-origin: 60px 20px">
+<path d="M60 120 C80 100 130 100 155 118 L175 106 L172 120 L175 134 L155 122 C130 140 80 140 60 120 Z" fill="#C4A77A"></path>
+<circle cx="72" cy="117" r="2.5" fill="#2E2119"></circle>
+<path d="M95 112 h3 M110 116 h3 M125 112 h3 M138 118 h3" stroke="#8A6A4C" stroke-width="3" stroke-linecap="round"></path>
+</g>
+<path d="M0 185 q25 -6 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#6B4C35" stroke-width="2"></path>
+<circle cx="150" cy="185" r="2" fill="none" stroke="#E9C98B" stroke-width="1.5" style="animation: rip 3.5s ease-out 1s infinite"></circle>
+<circle cx="290" cy="185" r="2" fill="none" stroke="#E9C98B" stroke-width="1.5" style="animation: rip 3.5s ease-out 2.8s infinite"></circle>
+</svg>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 32px">
+<h2 class="rv" style="margin: 0; font-family: 'Caveat', cursive; font-size: clamp(48px, 6vw, 76px); line-height: 1; color: #F3E6CC; max-width: 760px">${v.t.endT}</h2>
+<button class="btn rv" onClick="${v.openSoon}" style="font-family: 'Lora', serif; font-size: 17px; font-weight: 500; background: #E9C98B; color: #2E2119; border: 0; border-radius: 6px; padding: 16px 28px; cursor: pointer; min-height: 48px">${v.t.cta}</button>
+</div>
+</section>
+
+<footer style="border-top: 1px dashed #6B4C35">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<span style="font-family: 'Caveat', cursive; font-weight: 700; font-size: 30px; color: #E9C98B">Mi tippet a tierra</span>
+<span style="font-size: 14px; color: #C4A77A">${v.t.foot}</span>
+</div>
+</footer>
+
+${v.soon ? html`
+<div role="dialog" aria-label="${v.t.cta}" style="position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); z-index: 40; background: #3D2C21; border: 1px solid #E9C98B; padding: 20px 24px; display: flex; align-items: center; gap: 20px; animation: up .5s ease-out both; max-width: calc(100% - 48px); box-sizing: border-box">
+<span style="font-family: 'Caveat', cursive; font-size: 28px; line-height: 1.1; color: #F3E6CC">${v.t.soon}</span>
+<button onClick="${v.closeSoon}" style="min-height: 44px; padding: 0 16px; background: none; border: 1px solid #6B4C35; color: #C4A77A; cursor: pointer; font-family: 'Lora', serif; font-size: 14px">${v.t.close}</button>
+</div>
+` : null}
+
+</div>`; }
+}
+const T = {
+  es: { cta: 'Empezar mi cuaderno', h1: 'Cada mosca tiene su historia', sub: 'Tu diario de moscas atadas y truchas pescadas, de la Patagonia al mundo.', howK: 'Cómo funciona',
+    steps: [['Atá', 'Registrá cada mosca con su receta y sus pasos.'], ['Pescá', 'Subí la foto de la trucha: fecha, lugar y clima se completan solos.'], ['Recordá', 'Mirá qué mosca funciona en cada río y en cada época.']],
+    boxK: 'Mi caja de moscas', boxT: 'De la morsa al río', boxH: 'Tocá una mosca para ver su receta.', rec: 'Receta', hookL: 'Anzuelo', thrL: 'Hilo', matL: 'Materiales',
+    flies: [['Adams Parachute', 'Seca #14', '8/0 gris', 'cola grizzly y marrón, dubbing gris, poste blanco, hackle parachute'], ['Adams', 'Seca #14', '8/0 gris', 'cola grizzly y marrón, dubbing gris, alas grizzly, hackle mixto'], ['Elk Hair Caddis', 'Seca #14', '8/0 marrón', 'cuerpo de dubbing, hackle marrón en palmer, ala de pelo de elk'], ['Fat Albert', 'Terrestre #10', '6/0 marrón', 'cuerpo de foam tostado y marrón en capas, patas de goma, ala sintética blanca'], ['Perdigón púrpura', 'Ninfa #16', '8/0 negro', 'cola de coq de León, cuerpo holográfico púrpura con resina UV, bead de tungsteno'], ['Pheasant Tail', 'Ninfa #16', '8/0 marrón', 'fibras de faisán, alambre de cobre, tórax negro, bead de cobre'], ['Scud', 'Ninfa #14', '8/0 oliva', 'dubbing oliva, espalda de film transparente, costillas de cobre'], ['Woolly Bugger', 'Streamer #8', '6/0 oliva', 'cola de marabú con flash, chenille oliva, hackle en palmer, bead dorado']],
+    galK: 'Capturas', galT: 'Cada trucha, con su mosca', galH: 'Arrastrá para ver más. Tocá una foto para ver su ficha.', tr: 'Trucha', flyL: 'Mosca', rivL: 'Río', dateL: 'Fecha', prevL: 'Anterior', nextL: 'Siguiente',
+    mapK: 'Mapa', mapT: 'Todos tus ríos en un solo mapa', mapH: 'Los 39 lugares donde pesqué. Pasá por un punto o un nombre; los dorados tienen capturas y abren la foto.', dragL: 'Arrastrá para moverte · rueda o +/− para acercar', zinL: 'Acercar', zoutL: 'Alejar', zfitL: 'Ver todo', regP: 'Argentina', regC: 'Cataluña', zones: { nq: 'Neuquén norte', '7l': 'Siete Lagos', br: 'Zona de Bariloche', ch: 'Chubut', sc: 'Santa Cruz', at: 'Costa atlántica', cat: 'Cataluña' }, capW: 'captura', capsW: 'capturas', seeL: 'Ver la captura', pins: [['Patagonia norte', 'Nonthué · Chimehuín · Aluminé · Collón Curá · Chubut'], ['Patagonia sur', 'Lago Olnie, Santa Cruz'], ['Cataluña', 'Ter · Noguera Ribagorzana · Llobregat']], sp: ['Trucha marrón', 'Trucha arcoíris', 'Trucha'], noPl: '[lugar]', momK: 'Momentos', momT: 'Lo que queda del río', momH: 'La gente, los lugares y los días de pesca. Tocá una foto para verla en grande.', mon: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], pl: { g: 'Zona de Girona, Cataluña', m: 'Zona de San Martín de los Andes', e: 'Zona de El Maitén, Chubut', l: 'Zona de los 7 Lagos, Neuquén' },
+    endT: 'Tu cable a tierra, una mosca a la vez', soon: 'Próximamente. Estoy atando las primeras moscas.', close: 'Cerrar', foot: 'Hecho a la orilla del río.' },
+  en: { cta: 'Start my notebook', h1: 'Every fly has a story', sub: 'Your journal of tied flies and caught trout, from Patagonia to the world.', howK: 'How it works',
+    steps: [['Tie', 'Log every fly with its recipe and steps.'], ['Fish', 'Upload the trout photo: date, place and weather fill in on their own.'], ['Remember', 'See which fly works on each river, in each season.']],
+    boxK: 'My fly box', boxT: 'From the vise to the river', boxH: 'Tap a fly to see its recipe.', rec: 'Recipe', hookL: 'Hook', thrL: 'Thread', matL: 'Materials',
+    flies: [['Adams Parachute', 'Dry #14', '8/0 gray', 'grizzly and brown tail, gray dubbing, white post, parachute hackle'], ['Adams', 'Dry #14', '8/0 gray', 'grizzly and brown tail, gray dubbing, grizzly wings, mixed hackle'], ['Elk Hair Caddis', 'Dry #14', '8/0 brown', 'dubbed body, palmered brown hackle, elk hair wing'], ['Fat Albert', 'Terrestrial #10', '6/0 brown', 'layered tan and brown foam body, rubber legs, white synthetic wing'], ['Purple Perdigon', 'Nymph #16', '8/0 black', 'coq de León tail, purple holographic body under UV resin, tungsten bead'], ['Pheasant Tail', 'Nymph #16', '8/0 brown', 'pheasant tail fibers, copper wire, black thorax, copper bead'], ['Scud', 'Nymph #14', '8/0 olive', 'olive dubbing, clear film shellback, copper ribbing'], ['Woolly Bugger', 'Streamer #8', '6/0 olive', 'marabou and flash tail, olive chenille, palmered hackle, gold bead']],
+    galK: 'Catches', galT: 'Every trout, with its fly', galH: 'Drag to see more. Tap a photo to see its details.', tr: 'Trout', flyL: 'Fly', rivL: 'River', dateL: 'Date', prevL: 'Previous', nextL: 'Next',
+    mapK: 'Map', mapT: 'All your rivers on one map', mapH: 'The 39 places I have fished. Hover a point or a name; the gold ones have catches and open the photo.', dragL: 'Drag to move · scroll or +/− to zoom', zinL: 'Zoom in', zoutL: 'Zoom out', zfitL: 'See all', regP: 'Argentina', regC: 'Catalonia', zones: { nq: 'Northern Neuquén', '7l': 'Seven Lakes', br: 'Bariloche area', ch: 'Chubut', sc: 'Santa Cruz', at: 'Atlantic coast', cat: 'Catalonia' }, capW: 'catch', capsW: 'catches', seeL: 'See the catch', pins: [['North Patagonia', 'Nonthué · Chimehuín · Aluminé · Collón Curá · Chubut'], ['South Patagonia', 'Lake Olnie, Santa Cruz'], ['Catalonia', 'Ter · Noguera Ribagorzana · Llobregat']], sp: ['Brown trout', 'Rainbow trout', 'Trout'], noPl: '[place]', momK: 'Moments', momT: 'What the river leaves you', momH: 'The people, the places and the fishing days. Tap a photo to see it larger.', mon: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], pl: { g: 'Girona area, Catalonia', m: 'San Martín de los Andes area', e: 'El Maitén area, Chubut', l: '7 Lakes area, Neuquén' },
+    endT: 'Your way to unplug, one fly at a time', soon: 'Coming soon. Tying the first flies.', close: 'Close', foot: 'Made by the riverbank.' }
+};
+const FLY = ['Elk Hair Caddis', 'Pheasant Tail', 'Woolly Bugger', 'Elk Hair Caddis', 'Pheasant Tail'];
+const IMG = ['moscas/adams-parachute.jpg', 'moscas/adams.jpg', 'moscas/elk-hair-caddis.jpg', 'moscas/fat-albert.jpg', 'moscas/perdigon-purpura.jpg', 'moscas/pheasant-tail.jpg', 'moscas/scud.jpg', 'moscas/woolly-bugger.jpg'];
+const TILT = ['-2deg', '1.5deg', '-1deg', '1deg', '2deg', '-1.5deg', '1deg', '-2deg'];
+const MOMS = [
+  ['momentos/momento-01.jpg', ['Lago Olnie, Santa Cruz', 'Lake Olnie, Santa Cruz'], '2022-11'],
+  ['momentos/momento-02.jpg', null, '2020-06'],
+  ['momentos/momento-03.jpg', ['Zona de Bariloche', 'Bariloche area'], '2024-02'],
+  ['momentos/momento-04.jpg', ['Río Chimehuín, Neuquén', 'Chimehuín River, Neuquén'], '2024-03'],
+  ['momentos/momento-05.jpg', ['Parque Nacional Los Alerces', 'Los Alerces National Park'], '2024-02'],
+  ['momentos/momento-06.jpg', null, '2024-01'],
+  ['momentos/momento-07.jpg', null, '2024-11'],
+  ['momentos/momento-08.jpg', ['Santa Cruz', 'Santa Cruz'], '2022-11'],
+  ['momentos/momento-09.jpg', null, '2020-01'],
+  ['momentos/momento-10.jpg', ['Parque Nacional Los Alerces', 'Los Alerces National Park'], '2024-02'],
+  ['momentos/momento-11.jpg', ['Río Chimehuín, Neuquén', 'Chimehuín River, Neuquén'], '2024-03'],
+  ['momentos/momento-12.jpg', null, '2025-10'],
+  ['momentos/momento-13.jpg', null, ''],
+  ['momentos/momento-14.jpg', ['Parque Nacional Los Alerces', 'Los Alerces National Park'], '2024-02'],
+  ['momentos/momento-15.jpg', null, '2024-11'],
+  ['momentos/momento-16.jpg', ['Río Chimehuín, Neuquén', 'Chimehuín River, Neuquén'], '2024-03'],
+  ['momentos/momento-17.jpg', null, '2024-02'],
+  ['momentos/momento-18.jpg', null, '2025-12'],
+  ['momentos/momento-19.jpg', null, '2024-11']
+];
+const MTILT = ['-1.5deg', '1deg', '-0.5deg', '1.5deg', '-1deg', '0.5deg', '1deg', '-1.5deg', '0.5deg', '-1deg'];
+const PL = [
+  ['alumine', 'Río Aluminé', 'p', 'nq', 14.55, 7.35, [6]],
+  ['quillen', 'Río Quillén', 'p', 'nq', 12.55, 8.16, []],
+  ['chimehuin', 'Río Chimehuín', 'p', 'nq', 13.09, 12.86, [2, 4]],
+  ['colloncura', 'Río Collón Curá', 'p', 'nq', 16.36, 14.8, [9]],
+  ['lolog', 'Lago Lolog', 'p', 'nq', 10.73, 14.49, []],
+  ['nonthue', 'Lago Nonthué', 'p', 'nq', 8.55, 15.71, [1]],
+  ['huahum', 'Río Hua Hum', 'p', 'nq', 7.09, 15.2, []],
+  ['lhermoso', 'Lago Hermoso', 'p', '7l', 9.27, 17.76, []],
+  ['rhermoso', 'Río Hermoso', 'p', '7l', 10.55, 18.16, []],
+  ['falkner', 'Lago Falkner', 'p', '7l', 9.82, 19.08, []],
+  ['pichitraful', 'Río Pichi Traful', 'p', '7l', 8.82, 19.9, []],
+  ['traful', 'Lago Traful', 'p', '7l', 11.09, 20.71, []],
+  ['espejochico', 'Lago Espejo Chico', 'p', '7l', 7.45, 20.41, []],
+  ['rucamalen', 'Río Ruca Malén', 'p', '7l', 8.18, 21.12, []],
+  ['pichileufu', 'Río Pichi Leufú', 'p', 'br', 15.45, 25.51, []],
+  ['mascardi', 'Lago Mascardi', 'p', 'br', 9.73, 27.65, []],
+  ['moscos', 'Laguna Los Moscos', 'p', 'br', 8.45, 28.37, []],
+  ['manso', 'Río Manso', 'p', 'br', 9.27, 29.29, []],
+  ['chubut', 'Río Chubut', 'p', 'ch', 13.18, 36.53, [5]],
+  ['rivadavial', 'Lago Rivadavia', 'p', 'ch', 8.73, 40.31, []],
+  ['rivadaviar', 'Río Rivadavia', 'p', 'ch', 8.18, 41.12, []],
+  ['alerces', 'Parque Nacional Los Alerces', 'p', 'ch', 7.09, 41.94, []],
+  ['futalaufquen', 'Lago Futalaufquen', 'p', 'ch', 8.73, 43.37, []],
+  ['kruger', 'Lago Krüger', 'p', 'ch', 7.09, 44.59, []],
+  ['olnie', 'Lago Olnie', 'p', 'sc', 10.45, 93.47, [3, 7]],
+  ['sanjavier', 'Río Negro, zona San Javier', 'p', 'at', 84.91, 21.84, []],
+  ['desembocadura', 'Desembocadura del Río Negro', 'p', 'at', 89.27, 24.69, []],
+  ['elcondor', 'Balneario El Cóndor', 'p', 'at', 88.73, 25.1, []],
+  ['loberia', 'La Lobería', 'p', 'at', 86.18, 26.02, []],
+  ['bahiarosas', 'Bahía Rosas', 'p', 'at', 84.0, 26.22, []],
+  ['tresbonetes', 'Puerto Tres Bonetes', 'p', 'at', 81.64, 25.92, []],
+  ['bahiacreek', 'Bahía Creek', 'p', 'at', 78.91, 25.31, []],
+  ['pozosalado', 'Pozo Salado', 'p', 'at', 76.82, 24.69, []],
+  ['conchillas', 'Playa Las Conchillas, San Antonio Oeste', 'p', 'at', 70.36, 22.24, []],
+  ['sanblas', 'Bahía San Blas', 'p', 'at', 94.18, 20.0, []],
+  ['noguera', 'Río Noguera Ribagorzana', 'c', 'cat', 15.24, 28.65, [8]],
+  ['segre', 'Río Segre', 'c', 'cat', 37.14, 27.03, []],
+  ['llobregat', 'Río Llobregat', 'c', 'cat', 50.79, 36.76, [10]],
+  ['ter', 'Río Ter', 'c', 'cat', 75.56, 44.86, [0]]
+];
+const TR = 'transform .45s cubic-bezier(.2,.8,.2,1), width .45s cubic-bezier(.2,.8,.2,1), height .45s cubic-bezier(.2,.8,.2,1)';
+const ZORD = { p: ['nq', '7l', 'br', 'ch', 'sc', 'at'], c: ['cat'] };
+const LBL = {'p': [[15.27, 6.53, 'Aluminé', 't'], [13.91, 13.78, 'Junín de los Andes', 't'], [11.36, 15.92, 'San Martín de los Andes', 't'], [8.64, 22.04, 'Villa La Angostura', 't'], [11.73, 25.82, 'Bariloche', 't'], [9.73, 34.29, 'El Bolsón', 't'], [11.64, 43.98, 'Esquel', 't'], [87.36, 22.55, 'Viedma', 't'], [69.55, 21.74, 'San Antonio Oeste', 't'], [68.73, 42.55, 'Puerto Madryn', 't'], [46.55, 74.08, 'Comodoro Rivadavia', 't'], [1.5, 44.03, 'CHILE', 'b'], [43.0, 55.21, 'ARGENTINA', 'b'], [76.0, 60.56, 'Océano Atlántico', 'b'], [74.0, 15.0, 'río Negro', 'r']], 'c': [[11.75, 63.78, 'Lleida', 't'], [38.41, 23.78, 'La Seu d’Urgell', 't'], [60.95, 76.22, 'Barcelona', 't'], [81.59, 44.32, 'Girona', 't'], [52.0, 4.94, 'FRANCIA', 'b'], [74.0, 86.75, 'Mediterráneo', 'b']]};
+const WORLD = { p: [1000, 1210], c: [1000, 770] };
+const PIN = [['30.1%', '72.4%', 'capturas/lago-nonthue.jpg'], ['30.2%', '77.4%', 'capturas/lago-olnie-1.jpg'], ['50.7%', '26.7%', 'capturas/rio-ter.jpg']];
+const CAPS = [
+  ['capturas/rio-ter.jpg', 0, ['Río Ter, Cataluña', 'Ter River, Catalonia'], '2026-08', ['Fat Albert #10', 'Fat Albert #10']],
+  ['capturas/lago-nonthue.jpg', 1, ['Lago Nonthué, Neuquén', 'Lake Nonthué, Neuquén'], '2024-03', ['Pancora #6', 'Pancora #6']],
+  ['capturas/rio-chimehuin-1.jpg', 0, ['Río Chimehuín, Neuquén', 'Chimehuín River, Neuquén'], '', ['Chubby Chernobyl', 'Chubby Chernobyl']],
+  ['capturas/lago-olnie-1.jpg', 1, ['Lago Olnie, Santa Cruz', 'Lake Olnie, Santa Cruz'], '2022-11', ['Woolly Bugger articulada', 'Articulated Woolly Bugger']],
+  ['capturas/rio-chimehuin-2.jpg', 0, ['Río Chimehuín, Neuquén', 'Chimehuín River, Neuquén'], '2024-03', ['Adams Parachute', 'Adams Parachute']],
+  ['capturas/rio-chubut.jpg', 1, ['Río Chubut, Chubut', 'Chubut River, Chubut'], '2024-02', ['Woolly Bugger oliva #8', 'Olive Woolly Bugger #8']],
+  ['capturas/rio-alumine.jpg', 0, ['Río Aluminé, Neuquén', 'Aluminé River, Neuquén'], '2020-12', ['Woolly Bugger Dark Green', 'Dark Green Woolly Bugger']],
+  ['capturas/lago-olnie-2.jpg', 1, ['Lago Olnie, Santa Cruz', 'Lake Olnie, Santa Cruz'], '2022-11', ['Muddler Woolly Bugger', 'Muddler Woolly Bugger']],
+  ['capturas/rio-noguera-ribagorzana.jpg', 0, ['Río Noguera Ribagorzana, Cataluña', 'Noguera Ribagorzana River, Catalonia'], '2026-08', ['Perdigón violeta #16', 'Purple Perdigon #16']],
+  ['capturas/rio-collon-cura.jpg', 1, ['Río Collón Curá, Neuquén', 'Collón Curá River, Neuquén'], '', ['Pheasant Tail #14', 'Pheasant Tail #14']],
+  ['capturas/rio-llobregat.jpg', 0, ['Río Llobregat, Cataluña', 'Llobregat River, Catalonia'], '2025-08', ['Adams Parachute', 'Adams Parachute']],
+  ['capturas/siete-lagos.jpg', 2, ['Zona de los 7 Lagos, Neuquén', '7 Lakes area, Neuquén'], '2019-02', null]
+];
+const CTILT = ['-2deg', '1.5deg', '-1deg', '2deg', '-1.5deg', '1deg', '-2deg', '1.5deg', '-1deg', '2deg', '-1.5deg', '1deg'];
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { lang: 'es', mx: 0, my: 0, flip: [false, false, false, false, false, false, false, false], sel: -1, pin: 0, soon: false, sc: false }; this.row = null; this.frow = null; this.drag = null; this.moved = false; }
+  componentDidMount() { this.onS = () => { const sc = window.scrollY > 40; if (sc !== this.state.sc) this.setState({ sc }); }; window.addEventListener('scroll', this.onS, { passive: true }); }
+  vpFit(reg, focus) {
+    const el = this.vp; const [W, H] = WORLD[reg]; const vw = el ? el.clientWidth : 1000, vh = el ? el.clientHeight : 620;
+    const k = Math.min(vw / W, vh / H) * 0.94;
+    this.v = { k, tx: (vw - W * k) / 2, ty: (vh - H * k) / 2, kmin: k * 0.8 };
+    if (focus) this.centerOn(focus, Math.max(k, reg === 'p' ? 2.6 : 1.4));
+  }
+  centerOn(p, k) {
+    const el = this.vp; if (!el) return; const [W, H] = WORLD[p[2]]; const vw = el.clientWidth, vh = el.clientHeight;
+    const kk = Math.min(Math.max(k || this.v.k, this.v.kmin), 8);
+    this.v = { ...this.v, k: kk, tx: vw / 2 - p[4] / 100 * W * kk, ty: vh / 2 - p[5] / 100 * H * kk };
+  }
+  zoomAt(f, cx, cy) {
+    const v = this.v; const k = Math.min(Math.max(v.k * f, v.kmin), 8); const r = k / v.k;
+    this.v = { ...v, k, tx: cx - (cx - v.tx) * r, ty: cy - (cy - v.ty) * r };
+  }
+  mapVals(s, t) {
+    const reg = s.reg || 'p', act = s.plc || (reg === 'p' ? 'chimehuin' : 'ter'), isP = reg === 'p';
+    if (!this.v || this.vreg !== reg) { this.vreg = reg; this.vpFit(reg); }
+    const v = this.v, [W, H] = WORLD[reg], bump = () => this.setState({ vt: (this.state.vt || 0) + 1 });
+    const word = (n) => n + ' ' + (n > 1 ? t.capsW : t.capW);
+    const openCap = (p) => () => { if (!this.mapMoved) this.setState({ sel: p[6][0], lb: 'c' }); };
+    const pick = (p, center) => { if (center) this.centerOn(p, Math.max(v.k, isP ? 2.6 : 1.4)); this.setState({ plc: p[0], vt: (this.state.vt || 0) + 1 }); };
+    const places = PL.filter((p) => p[2] === reg).map((p) => { const a = p[0] === act, has = p[6].length > 0; return { x: p[4] + '%', y: p[5] + '%', name: p[1], z: a ? 3 : 1, sz: has ? '15px' : '11px', bg: has ? '#E9C98B' : '#2E2119', bd: has ? '#2E2119' : '#C4A77A', anim: has ? 'pulse 2.4s ease-out infinite' : 'none', sc: a ? 1.6 : 1, on: () => { if (!this.drag2) this.setState({ plc: p[0] }); }, click: () => { if (this.mapMoved) return; if (a && has) openCap(p)(); else this.setState({ plc: p[0] }); } }; });
+    const zones = ZORD[reg].map((z) => ({ name: t.zones[z], items: PL.filter((p) => p[3] === z).map((p) => ({ name: p[1], has: p[6].length > 0, n: word(p[6].length), col: p[0] === act ? '#E9C98B' : '#F3E6CC', on: () => this.setState({ plc: p[0] }), click: () => { if (p[6].length && p[0] === act) { this.mapMoved = false; openCap(p)(); } else pick(p, true); } })) }));
+    const ap = PL.find((p) => p[0] === act && p[2] === reg);
+    let tag = { x: '0', y: '0', tf: 'none', name: '', sub: '', has: false, img: '', open: () => {} };
+    if (ap) { const has = ap[6].length > 0, sx = v.tx + ap[4] / 100 * W * v.k, vw = this.vp ? this.vp.clientWidth : 1000, vx = sx > vw / 2 ? 'calc(-100% - 16px)' : '16px'; tag = { x: ap[4] + '%', y: ap[5] + '%', tf: 'translate(' + vx + ', -50%)', name: ap[1], sub: t.zones[ap[3]] + (has ? ' · ' + word(ap[6].length) : ''), has, img: has ? 'imagenes/' + CAPS[ap[6][0]][0] : '', open: openCap(ap) }; }
+    const vpRect = () => this.vp.getBoundingClientRect();
+    return { places, zones, tag, hasTag: !!ap, isP, isC: !isP, wW: W * v.k + 'px', wH: H * v.k + 'px', wTf: 'translate(' + v.tx + 'px, ' + v.ty + 'px)', wTr: TR,
+      labels: LBL[reg].map((l) => ({ x: l[0] + '%', y: l[1] + '%', text: l[2], mk: l[3] === 't' ? '▪ ' : '', tf: l[3] === 't' ? 'translate(-4px, -50%)' : 'none', ff: l[3] === 't' ? "'Lora', serif" : "'Caveat', cursive", fs: l[3] === 't' ? '12px' : l[3] === 'b' ? Math.round(Math.min(22 + v.k * 6, 40)) + 'px' : '17px', col: l[3] === 't' ? '#A88B62' : l[3] === 'b' ? '#6B4C35' : '#5E7C86', ls: l[3] === 'b' ? '2px' : '0' })), vpCur: s.dragging ? 'grabbing' : 'grab',
+      pBg: isP ? '#E9C98B' : 'transparent', pFg: isP ? '#2E2119' : '#E9C98B', cBg: isP ? 'transparent' : '#E9C98B', cFg: isP ? '#E9C98B' : '#2E2119',
+      regP: () => this.setState({ reg: 'p', plc: null }), regC: () => this.setState({ reg: 'c', plc: null }),
+      setVp: (el) => { if (el && el !== this.vp) { this.vp = el; this.vpFit(this.vreg || 'p'); this.onWheel = (e) => { e.preventDefault(); const r = vpRect(); this.zoomAt(Math.exp(Math.max(-0.25, Math.min(0.25, -e.deltaY * 0.0012))), e.clientX - r.left, e.clientY - r.top); this.wheelT = this.wheelT || requestAnimationFrame(() => { this.wheelT = 0; bump(); }); }; el.addEventListener('wheel', this.onWheel, { passive: false }); bump(); } },
+      setWorld: (el) => { this.world = el; },
+      stop: (e) => e.stopPropagation(),
+      vpDown: (e) => { if (e.button !== undefined && e.button !== 0) return; this.drag2 = { x: e.clientX, y: e.clientY, tx: this.v.tx, ty: this.v.ty, id: e.pointerId, moving: false }; this.mapMoved = false; },
+      vpMove: (e) => { const d = this.drag2; if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (!d.moving && Math.hypot(dx, dy) < 5) return; if (!d.moving) { d.moving = true; this.mapMoved = true; try { this.vp.setPointerCapture(d.id); } catch (err) {} if (this.world) this.world.style.transition = 'none'; this.vp.style.cursor = 'grabbing'; } this.v = { ...this.v, tx: d.tx + dx, ty: d.ty + dy }; if (this.world) this.world.style.transform = 'translate(' + this.v.tx + 'px, ' + this.v.ty + 'px)'; },
+      vpUp: () => { const d = this.drag2; this.drag2 = null; if (d && d.moving) { if (this.world) this.world.style.transition = TR; this.vp.style.cursor = 'grab'; bump(); setTimeout(() => { this.mapMoved = false; }, 0); } },
+      vpDbl: (e) => { const r = vpRect(); this.zoomAt(1.8, e.clientX - r.left, e.clientY - r.top); bump(); },
+      zIn: () => { this.zoomAt(1.5, this.vp.clientWidth / 2, this.vp.clientHeight / 2); bump(); },
+      zOut: () => { this.zoomAt(1 / 1.5, this.vp.clientWidth / 2, this.vp.clientHeight / 2); bump(); },
+      zFit: () => { this.vpFit(reg); bump(); } };
+  }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onS); if (this.vp && this.onWheel) this.vp.removeEventListener('wheel', this.onWheel); }
+  renderVals() {
+    const s = this.state, t = T[s.lang], es = s.lang === 'es';
+    const fly = (x, i) => ({ name: x[0], hook: x[1], thr: x[2], mat: x[3], img: 'imagenes/' + IMG[i], tilt: TILT[i], on: s.flip[i], rot: s.flip[i] ? 'rotateY(180deg)' : 'rotateY(0deg)', flip: () => { if (this.moved) return; const f = s.flip.slice(); f[i] = !f[i]; this.setState({ flip: f }); } });
+    const li = s.lang === 'es' ? 0 : 1;
+    const cap = (c, i) => { const sp = t.sp[c[1]], pl = c[2] ? c[2][li] : t.noPl, dt = c[3] ? t.mon[+c[3].slice(5) - 1] + ' ' + c[3].slice(0, 4) : '', fly = c[4] ? c[4][li] : '[' + t.flyL.toLowerCase() + ']'; return { img: 'imagenes/' + c[0], sp, tilt: CTILT[i], cap: sp + ' · ' + pl, info: pl + (dt ? ' · ' + dt : '') + ' · ' + t.flyL + ': ' + fly, pick: () => { if (!this.moved) this.setState({ sel: i, lb: 'c' }); } }; };
+    const fmt = (d) => d ? t.mon[+d.slice(5) - 1] + ' ' + d.slice(0, 4) : '';
+    const mom = (m, i) => { const pl = m[1] ? m[1][li] : '', dt = fmt(m[2]), cap = [pl, dt].filter(Boolean).join(' · '); return { img: 'imagenes/' + m[0], tilt: MTILT[i % MTILT.length], cap, alt: cap || t.momK, sp: pl || t.momK, info: dt, pick: () => this.setState({ sel: i, lb: 'm' }) }; };
+    const LB = s.lb === 'm' ? MOMS : CAPS, N = LB.length;
+    const sel = s.sel >= 0 ? (s.lb === 'm' ? mom(MOMS[s.sel], s.sel) : cap(CAPS[s.sel], s.sel)) : { img: '', sp: '', info: '' };
+    return {
+      t, hasSel: s.sel >= 0, sel, soon: s.soon, ...this.mapVals(s, t),
+      steps: t.steps.map((x, i) => ({ n: i + 1, a: x[0], b: x[1] })),
+      flies: t.flies.map(fly), caps: CAPS.map(cap), moms: MOMS.map(mom),
+      pins: PIN.map((p, i) => ({ x: p[0], y: p[1], img: 'imagenes/' + p[2], lbl: t.pins[i][0], sub: t.pins[i][1], act: s.pin === i, on: () => this.setState({ pin: i }) })),
+      p1: (s.mx * -10) + 'px, ' + (s.my * -6) + 'px', p2: (s.mx * -22) + 'px, ' + (s.my * -10) + 'px', p3: (s.mx * -38) + 'px, ' + (s.my * -14) + 'px',
+      hbg: s.sc ? 'rgba(46,33,25,.92)' : 'rgba(46,33,25,0)', hline: s.sc ? '#6B4C35' : 'transparent', hpad: s.sc ? '10px' : '22px', logo: s.sc ? '30px' : '38px',
+      isEs: es, isEn: !es, esBg: es ? '#E9C98B' : 'transparent', esFg: es ? '#2E2119' : '#C4A77A', enBg: es ? 'transparent' : '#E9C98B', enFg: es ? '#C4A77A' : '#2E2119',
+      setEs: () => this.setState({ lang: 'es' }), setEn: () => this.setState({ lang: 'en' }),
+      onMove: (e) => { const r = e.currentTarget.getBoundingClientRect(); this.setState({ mx: Math.round(((e.clientX - r.left) / r.width - 0.5) * 100) / 100, my: Math.round(((e.clientY - r.top) / r.height - 0.5) * 100) / 100 }); },
+      openSoon: () => this.setState({ soon: true }), closeSoon: () => this.setState({ soon: false }),
+      prev: () => this.setState({ sel: (s.sel + N - 1) % N }), next: () => this.setState({ sel: (s.sel + 1) % N }), closeSel: () => this.setState({ sel: -1 }), stop: (e) => e.stopPropagation(),
+      galPrev: () => { if (this.row) this.row.scrollBy({ left: -336, behavior: 'smooth' }); }, galNext: () => { if (this.row) this.row.scrollBy({ left: 336, behavior: 'smooth' }); },
+      setRow: (el) => { this.row = el; }, setFrow: (el) => { this.frow = el; },
+      flyPrev: () => { if (this.frow) this.frow.scrollBy({ left: -332, behavior: 'smooth' }); },
+      flyNext: () => { if (this.frow) this.frow.scrollBy({ left: 332, behavior: 'smooth' }); },
+      dDown: (e) => { const el = e.currentTarget; this.drag = { el, x: e.pageX, l: el.scrollLeft }; this.moved = false; },
+      dMove: (e) => { if (!this.drag) return; const dx = e.pageX - this.drag.x; if (Math.abs(dx) > 5) this.moved = true; this.drag.el.scrollLeft = this.drag.l - dx; },
+      dUp: () => { this.drag = null; }
+    };
+  }
+}
+preact.render(preact.h(Component, {}), document.getElementById('app'));
+</script>
+</body>
+</html>
