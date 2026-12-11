@@ -32,7 +32,7 @@ a{color:#E9C98B}a:hover{color:#F3E6CC}
 @keyframes jump{0%,60%{transform:translate(0,70px) rotate(-35deg);opacity:0}64%{opacity:1}77%{transform:translate(80px,-40px) rotate(0)}90%{transform:translate(160px,70px) rotate(38deg);opacity:1}93%,100%{transform:translate(160px,70px) rotate(38deg);opacity:0}}
 .hw{animation:wr 2.4s cubic-bezier(.6,.1,.3,1) .3s both}
 .fade{animation:up 1.2s ease-out 1.6s both}
-.rv{animation:up 1s ease-out both;animation-timeline:view();animation-range:entry 0% cover 25%}
+.rv{animation:up 1s ease-out both;animation-timeline:view();animation-range:entry 0px entry 220px}
 .dl{animation:wr linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
 .btn{transition:transform .3s,background .3s}.btn:hover{transform:translateY(-2px);background:#F5DDA8!important}
 .fc{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.fc:hover{transform:rotate(0) translateY(-10px) scale(1.03)!important}
@@ -604,12 +604,18 @@ ${z.items.map((it, $index) => html`
 <span style="display: block; margin-top: 8px; font-family: 'Lora', serif; font-size: 13px; line-height: 1.3; color: #8A6A4E">dic 2025</span>
 </div>
 <div class="ph rv" style="display: block; width: 100%; break-inside: avoid; margin: 0 0 36px; transform: rotate(-1.5deg); background: #F3E6CC; border: 0; padding: 10px 10px 12px; text-align: left">
-<video src="imagenes/../videos/video-09.mp4" poster="imagenes/../videos/video-09.jpg" controls playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<div style="position: relative">
+<video src="imagenes/../videos/video-09.mp4" poster="imagenes/../videos/video-09.jpg" playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<button onClick="${v.vplay}" aria-label="Play" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 64px; height: 64px; border-radius: 50%; background: rgba(46,33,25,.72); border: 2px solid #E9C98B; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#E9C98B" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></button>
+</div>
 <span style="display: block; margin-top: 8px; font-family: 'Lora', serif; font-size: 13px; line-height: 1.3; color: #8A6A4E">dic 2025</span>
 <span style="display: block; margin-top: 2px; font-family: 'Caveat', cursive; font-size: 19px; line-height: 1.2; color: #7A5A42">Los novatos ya no son tan novatos</span>
 </div>
 <div class="ph rv" style="display: block; width: 100%; break-inside: avoid; margin: 0 0 36px; transform: rotate(1deg); background: #F3E6CC; border: 0; padding: 10px 10px 12px; text-align: left">
-<video src="imagenes/../videos/video-10.mp4" poster="imagenes/../videos/video-10.jpg" controls playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<div style="position: relative">
+<video src="imagenes/../videos/video-10.mp4" poster="imagenes/../videos/video-10.jpg" playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<button onClick="${v.vplay}" aria-label="Play" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 64px; height: 64px; border-radius: 50%; background: rgba(46,33,25,.72); border: 2px solid #E9C98B; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#E9C98B" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></button>
+</div>
 <span style="display: block; margin-top: 8px; font-family: 'Lora', serif; font-size: 13px; line-height: 1.3; color: #8A6A4E">dic 2025</span>
 </div>
 </div>
@@ -623,28 +629,52 @@ ${z.items.map((it, $index) => html`
 <p class="rv" style="margin: 0; font-size: 16px; color: #C4A77A">${v.t.vidH}</p>
 <div style="columns: 4 240px; column-gap: 32px; margin-top: 40px">
 <div class="rv" style="break-inside: avoid; margin: 0 0 32px; transform: rotate(-1deg); background: #F3E6CC; padding: 10px">
-<video src="imagenes/../videos/video-02.mp4" poster="imagenes/../videos/video-02.jpg" controls playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<div style="position: relative">
+<video src="imagenes/../videos/video-02.mp4" poster="imagenes/../videos/video-02.jpg" playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<button onClick="${v.vplay}" aria-label="Play" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 64px; height: 64px; border-radius: 50%; background: rgba(46,33,25,.72); border: 2px solid #E9C98B; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#E9C98B" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></button>
+</div>
 </div>
 <div class="rv" style="break-inside: avoid; margin: 0 0 32px; transform: rotate(1deg); background: #F3E6CC; padding: 10px">
-<video src="imagenes/../videos/video-01.mp4" poster="imagenes/../videos/video-01.jpg" controls playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<div style="position: relative">
+<video src="imagenes/../videos/video-01.mp4" poster="imagenes/../videos/video-01.jpg" playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<button onClick="${v.vplay}" aria-label="Play" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 64px; height: 64px; border-radius: 50%; background: rgba(46,33,25,.72); border: 2px solid #E9C98B; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#E9C98B" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></button>
+</div>
 </div>
 <div class="rv" style="break-inside: avoid; margin: 0 0 32px; transform: rotate(-0.5deg); background: #F3E6CC; padding: 10px">
-<video src="imagenes/../videos/video-03.mp4" poster="imagenes/../videos/video-03.jpg" controls playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<div style="position: relative">
+<video src="imagenes/../videos/video-03.mp4" poster="imagenes/../videos/video-03.jpg" playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<button onClick="${v.vplay}" aria-label="Play" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 64px; height: 64px; border-radius: 50%; background: rgba(46,33,25,.72); border: 2px solid #E9C98B; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#E9C98B" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></button>
+</div>
 </div>
 <div class="rv" style="break-inside: avoid; margin: 0 0 32px; transform: rotate(1.5deg); background: #F3E6CC; padding: 10px">
-<video src="imagenes/../videos/video-05.mp4" poster="imagenes/../videos/video-05.jpg" controls playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<div style="position: relative">
+<video src="imagenes/../videos/video-05.mp4" poster="imagenes/../videos/video-05.jpg" playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<button onClick="${v.vplay}" aria-label="Play" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 64px; height: 64px; border-radius: 50%; background: rgba(46,33,25,.72); border: 2px solid #E9C98B; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#E9C98B" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></button>
+</div>
 </div>
 <div class="rv" style="break-inside: avoid; margin: 0 0 32px; transform: rotate(-1.5deg); background: #F3E6CC; padding: 10px">
-<video src="imagenes/../videos/video-06.mp4" poster="imagenes/../videos/video-06.jpg" controls playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<div style="position: relative">
+<video src="imagenes/../videos/video-06.mp4" poster="imagenes/../videos/video-06.jpg" playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<button onClick="${v.vplay}" aria-label="Play" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 64px; height: 64px; border-radius: 50%; background: rgba(46,33,25,.72); border: 2px solid #E9C98B; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#E9C98B" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></button>
+</div>
 </div>
 <div class="rv" style="break-inside: avoid; margin: 0 0 32px; transform: rotate(0.5deg); background: #F3E6CC; padding: 10px">
-<video src="imagenes/../videos/video-04.mp4" poster="imagenes/../videos/video-04.jpg" controls playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<div style="position: relative">
+<video src="imagenes/../videos/video-04.mp4" poster="imagenes/../videos/video-04.jpg" playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<button onClick="${v.vplay}" aria-label="Play" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 64px; height: 64px; border-radius: 50%; background: rgba(46,33,25,.72); border: 2px solid #E9C98B; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#E9C98B" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></button>
+</div>
 </div>
 <div class="rv" style="break-inside: avoid; margin: 0 0 32px; transform: rotate(1deg); background: #F3E6CC; padding: 10px">
-<video src="imagenes/../videos/video-07.mp4" poster="imagenes/../videos/video-07.jpg" controls playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<div style="position: relative">
+<video src="imagenes/../videos/video-07.mp4" poster="imagenes/../videos/video-07.jpg" playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<button onClick="${v.vplay}" aria-label="Play" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 64px; height: 64px; border-radius: 50%; background: rgba(46,33,25,.72); border: 2px solid #E9C98B; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#E9C98B" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></button>
+</div>
 </div>
 <div class="rv" style="break-inside: avoid; margin: 0 0 32px; transform: rotate(-1deg); background: #F3E6CC; padding: 10px">
-<video src="imagenes/../videos/video-08.mp4" poster="imagenes/../videos/video-08.jpg" controls playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<div style="position: relative">
+<video src="imagenes/../videos/video-08.mp4" poster="imagenes/../videos/video-08.jpg" playsinline preload="none" style="display: block; width: 100%; height: auto; background: #2E2119"></video>
+<button onClick="${v.vplay}" aria-label="Play" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 64px; height: 64px; border-radius: 50%; background: rgba(46,33,25,.72); border: 2px solid #E9C98B; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="#E9C98B" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></button>
+</div>
 </div>
 </div>
 </div>
@@ -853,7 +883,7 @@ class Component extends DCLogic {
     const LB = s.lb === 'm' ? MOMS : CAPS, N = LB.length;
     const sel = s.sel >= 0 ? (s.lb === 'm' ? mom(MOMS[s.sel], s.sel) : cap(CAPS[s.sel], s.sel)) : { img: '', sp: '', info: '' };
     return {
-      t, dragHint: (typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches) ? t.dragT : t.dragL, hasSel: s.sel >= 0, sel, soon: s.soon, ...this.mapVals(s, t),
+      t, vplay: (e) => { const b = e.currentTarget, vd = b.parentNode.querySelector('video'); if (!vd) return; vd.controls = true; vd.play(); b.style.display = 'none'; }, dragHint: (typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches) ? t.dragT : t.dragL, hasSel: s.sel >= 0, sel, soon: s.soon, ...this.mapVals(s, t),
       steps: t.steps.map((x, i) => ({ n: i + 1, a: x[0], b: x[1] })),
       flies: t.flies.map(fly), caps: CAPS.map(cap), cx: Object.fromEntries(CAPS.map((c, i) => ['c' + i, cap(c, i)])), mo: Object.fromEntries(MOMS.map((m, i) => ['m' + i, () => this.setState({ sel: i, lb: 'm' })])),
       pins: PIN.map((p, i) => ({ x: p[0], y: p[1], img: 'imagenes/' + p[2], lbl: t.pins[i][0], sub: t.pins[i][1], act: s.pin === i, on: () => this.setState({ pin: i }) })),
