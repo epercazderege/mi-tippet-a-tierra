@@ -21,7 +21,7 @@ html,body{height:100%}
 #app{min-height:100%}
 body{margin:0;background:#2E2119}
 a{color:#E9C98B}a:hover{color:#F3E6CC}
-@keyframes wr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wr{from{clip-path:inset(-0.3em 100% -0.3em -0.3em)}to{clip-path:inset(-0.3em -0.3em -0.3em -0.3em)}}
 @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes cast{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
 @keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.13)}}
@@ -226,9 +226,9 @@ ${v.hasSel ? html`
 <p class="rv" style="margin: 0; font-size: 16px; color: #C4A77A">${v.t.mapH}</p>
 <div style="display: flex; flex-direction: column; gap: 40px; margin-top: 24px">
 <div ref="${v.setVp}" onPointerDown="${v.vpDown}" onPointerMove="${v.vpMove}" onPointerUp="${v.vpUp}" onPointerCancel="${v.vpUp}" style="position: relative; width: 100%; height: min(640px, 68vh); overflow: hidden; background: #A8C0C2; border: 1px solid #6B4C35; cursor: grab; touch-action: pan-y; user-select: none">
-<div ref="${v.setWorld}" style="position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transform: ${v.wTf}">
+<div ref="${v.setWorld}" style="position: absolute; left: 0; top: 0; width: 0; height: 0; ">
 ${v.tiles.map((m, $index) => html`
-<img src="${m.src}" alt="" draggable=${false} style="position: absolute; left: ${m.x}; top: ${m.y}; width: ${m.w}; height: ${m.h}; max-width: none; pointer-events: none; -webkit-mask-image: ${m.mask}; mask-image: ${m.mask}" />
+<div style="position: absolute; left: ${m.x}; top: ${m.y}; width: ${m.w}; height: ${m.h}; pointer-events: none; background-image: ${m.bg}; background-size: ${m.bs}; background-position: ${m.bp}; background-repeat: no-repeat; -webkit-mask-image: ${m.mask}; mask-image: ${m.mask}; -webkit-mask-size: ${m.bs}; mask-size: ${m.bs}; -webkit-mask-position: ${m.bp}; mask-position: ${m.bp}; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat"></div>
 `)}
 </div>
 <div ref="${v.setOv}" style="position: absolute; inset: 0; pointer-events: none">
@@ -797,7 +797,15 @@ class Component extends DCLogic {
     const v = this.v, k = v.k, zE = 8 + Math.log2(k), [vw, vh] = this.vpSize(), act = s.plc || 'chimehuin';
     const bump = () => this.setState({ vt: (this.state.vt || 0) + 1 });
     const wx0 = -v.tx / k, wy0 = -v.ty / k, wx1 = (vw - v.tx) / k, wy1 = (vh - v.ty) / k;
-    const tiles = MAPIMG.filter((m) => zE >= m[5] && m[1] < wx1 && m[1] + m[3] > wx0 && m[2] < wy1 && m[2] + m[4] > wy0).map((m) => ({ src: 'imagenes/' + m[0], x: m[1] + 'px', y: m[2] + 'px', w: m[3] + 'px', h: m[4] + 'px', mask: m[5] >= 10 ? 'radial-gradient(closest-side, #000 62%, transparent 100%)' : 'none' }));
+    const MG = 360, tiles = [];
+    for (const m of MAPIMG) {
+      if (zE < m[5] || m[1] >= wx1 || m[1] + m[3] <= wx0 || m[2] >= wy1 || m[2] + m[4] <= wy0) continue;
+      const sx = v.tx + m[1] * k, sy = v.ty + m[2] * k, sw = m[3] * k, sh = m[4] * k;
+      const x0 = Math.max(sx, -MG), y0 = Math.max(sy, -MG), x1 = Math.min(sx + sw, vw + MG), y1 = Math.min(sy + sh, vh + MG);
+      if (x1 <= x0 || y1 <= y0) continue;
+      const bs = sw + 'px ' + sh + 'px', bp = (sx - x0) + 'px ' + (sy - y0) + 'px';
+      tiles.push({ bg: 'url(imagenes/' + m[0] + ')', x: x0 + 'px', y: y0 + 'px', w: (x1 - x0) + 'px', h: (y1 - y0) + 'px', bs, bp, mask: m[5] >= 10 ? 'radial-gradient(closest-side, #000 62%, transparent 100%)' : 'none' });
+    }
     const placed = PL.map((p) => { const x = v.tx + p[3] * k, y = v.ty + p[4] * k; return [x - 9, y - 9, x + 9, y + 9]; }), labels = [];
     const order = LBLS.filter((l) => zE >= l[4] && (l[3] !== 'b' || zE <= l[5]));
     const rank = (l) => (l[3] === 'b' ? 0 : l[3] === 't' ? 1 : 2);
@@ -822,14 +830,14 @@ class Component extends DCLogic {
     let tag = { x: '0', y: '0', tf: 'none', name: '', sub: '', has: false, img: '', open: () => {} };
     if (ap) { const has = ap[5].length > 0, sx = v.tx + ap[3] * k, sy = v.ty + ap[4] * k; tag = { x: sx + 'px', y: sy + 'px', tf: 'translate(' + (sx > vw / 2 ? 'calc(-100% - 16px)' : '16px') + ', -50%)', name: ap[1], sub: t.zones[ap[2]], has, img: has ? 'imagenes/' + CAPS[ap[5][0]][0] : '', open: openCap(ap) }; }
     const vpRect = () => this.vp.getBoundingClientRect();
-    const setT = (dx, dy) => { if (this.world) this.world.style.transform = 'translate(' + (v.tx + dx) + 'px, ' + (v.ty + dy) + 'px) scale(' + k + ')'; if (this.ov) this.ov.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)'; };
-    return { tiles, labels, places, zones, tag, hasTag: !!ap, wTf: 'translate(' + v.tx + 'px, ' + v.ty + 'px) scale(' + k + ')',
+    const setT = (dx, dy) => { if (this.world) this.world.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)'; if (this.ov) this.ov.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)'; };
+    return { tiles, labels, places, zones, tag, hasTag: !!ap, wTf: 'none',
       setVp: (el) => { if (el && el !== this.vp) { this.vp = el; this.vpFit(); this.onWheel = (e) => { e.preventDefault(); const r = vpRect(); this.zoomAt(Math.exp(Math.max(-0.3, Math.min(0.3, -e.deltaY * 0.0015))), e.clientX - r.left, e.clientY - r.top); if (!this.wheelT) this.wheelT = requestAnimationFrame(() => { this.wheelT = 0; bump(); }); }; el.addEventListener('wheel', this.onWheel, { passive: false }); bump(); } },
-      setWorld: (el) => { this.world = el; }, setOv: (el) => { this.ov = el; if (el) el.style.transform = ''; },
+      setWorld: (el) => { this.world = el; if (el) el.style.transform = ''; }, setOv: (el) => { this.ov = el; if (el) el.style.transform = ''; },
       stop: (e) => e.stopPropagation(),
       vpDown: (e) => { if (e.pointerType === 'touch') { const tp = this.tp || (this.tp = new Map()); tp.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (tp.size === 2) { this.drag2 = null; const [a, b] = [...tp.values()]; this.pinch = { mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 }; this.mapMoved = true; for (const id of tp.keys()) { try { this.vp.setPointerCapture(id); } catch (err) {} } } return; } if (e.button !== undefined && e.button !== 0) return; this.drag2 = { x: e.clientX, y: e.clientY, id: e.pointerId, moving: false }; this.mapMoved = false; },
       vpMove: (e) => { if (e.pointerType === 'touch') { const tp = this.tp; if (!tp || !tp.has(e.pointerId)) return; tp.set(e.pointerId, { x: e.clientX, y: e.clientY }); const pc = this.pinch; if (!pc || tp.size < 2) return; const [a, b] = [...tp.values()]; const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, d = Math.hypot(a.x - b.x, a.y - b.y) || 1; const r = vpRect(); this.v = { ...this.v, tx: this.v.tx + mx - pc.mx, ty: this.v.ty + my - pc.my }; this.zoomAt(d / pc.d, mx - r.left, my - r.top); this.pinch = { mx, my, d }; if (!this.pinchT) this.pinchT = requestAnimationFrame(() => { this.pinchT = 0; bump(); }); return; } const d = this.drag2; if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (!d.moving && Math.hypot(dx, dy) < 5) return; if (!d.moving) { d.moving = true; this.mapMoved = true; try { this.vp.setPointerCapture(d.id); } catch (err) {} this.vp.style.cursor = 'grabbing'; } d.dx = dx; d.dy = dy; setT(dx, dy); },
-      vpUp: (e) => { if (e && e.pointerType === 'touch') { if (this.tp) this.tp.delete(e.pointerId); if (!this.tp || this.tp.size < 2) { if (this.pinch) { this.pinch = null; bump(); setTimeout(() => { this.mapMoved = false; }, 0); } } return; } const d = this.drag2; this.drag2 = null; if (d && d.moving) { this.v = { ...this.v, tx: this.v.tx + (d.dx || 0), ty: this.v.ty + (d.dy || 0) }; if (this.ov) this.ov.style.transform = ''; this.vp.style.cursor = 'grab'; bump(); setTimeout(() => { this.mapMoved = false; }, 0); } },
+      vpUp: (e) => { if (e && e.pointerType === 'touch') { if (this.tp) this.tp.delete(e.pointerId); if (!this.tp || this.tp.size < 2) { if (this.pinch) { this.pinch = null; bump(); setTimeout(() => { this.mapMoved = false; }, 0); } } return; } const d = this.drag2; this.drag2 = null; if (d && d.moving) { this.v = { ...this.v, tx: this.v.tx + (d.dx || 0), ty: this.v.ty + (d.dy || 0) }; if (this.ov) this.ov.style.transform = ''; if (this.world) this.world.style.transform = ''; this.vp.style.cursor = 'grab'; bump(); setTimeout(() => { this.mapMoved = false; }, 0); } },
       zIn: () => { const [w, h] = this.vpSize(); this.zoomAt(1.6, w / 2, h / 2); bump(); },
       zOut: () => { const [w, h] = this.vpSize(); this.zoomAt(1 / 1.6, w / 2, h / 2); bump(); },
       zFit: () => { this.vpFit(); bump(); } };
